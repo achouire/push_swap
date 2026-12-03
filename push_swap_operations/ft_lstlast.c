@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstlast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abchouir <abchouir@student.42.fr>        +#+  +:+       +#+        */
+/*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 18:43:03 by abchouir          #+#    #+#             */
-/*   Updated: 2026/10/22 18:43:07 by abchouir         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:07:05 by irebah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_a	*ft_lstlast(t_a *lst)
+t_stack	*ft_lstlast(t_stack *lst)
 {
 	if (!lst)
 		return (NULL);

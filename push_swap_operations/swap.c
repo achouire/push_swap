@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-t_a *oper_sa(t_a *stack_a)
+t_stack *oper_sa(t_stack *stack_a)
 {
     int tmp;
     if (!stack_a)
@@ -13,7 +13,7 @@ t_a *oper_sa(t_a *stack_a)
     return (stack_a);
 }
 
-t_a *oper_sb(t_a *stack_b)
+t_stack *oper_sb(t_stack *stack_b)
 {
     int tmp;
     if (!stack_b)
@@ -26,7 +26,7 @@ t_a *oper_sb(t_a *stack_b)
     return (stack_b);
 }
 
-void    oper_ss(t_a *stack_a, t_a *stack_b)
+void    oper_ss(t_stack *stack_a, t_stack *stack_b)
 {
     stack_a = oper_sa(stack_a);
     stack_b = oper_sb(stack_b);

@@ -1,15 +1,36 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 13:45:34 by irebah            #+#    #+#             */
+/*   Updated: 2026/12/02 14:09:21 by irebah           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-t_a *oper_pa(t_a *stack_a, t_a *stack_b)
+void pa(t_stack **stack_a, t_stack **stack_b)
 {
-    t_a *head;
-    t_a *tmp;
+	t_stack *head;
 
-    head = ft_lstnew(stack_b->content);
-    if (!head)
-        return (NULL);
-    head->next = stack_a;
-    tmp = stack_b->next;
-    stack_b = tmp;
-    return (head);
+	if (*stack_b == NULL || !stack_a || !stack_b)
+		return ;
+	head = (*stack_b)->next;
+	ft_lstadd_front(stack_a, *stack_b);
+	*stack_b = head;
+	write(1, "pa\n", 3);
+}
+void pb(t_stack **stack_a, t_stack **stack_b)
+{
+	t_stack *head;
+
+	if (*stack_a == NULL || !stack_a || !stack_b)
+		return ;
+	head = (*stack_a)->next;
+	ft_lstadd_front(stack_b, *stack_a);
+	*stack_a = head;
+	write(1, "pb\n", 3);
 }
