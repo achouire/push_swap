@@ -1,43 +1,36 @@
 #include "parsing.h"
 
-int	get_valid_options(int res, t_options *options)
-{
-	if (res == 0)
-		options->bench = 1;
-	else if (res == SIMPLE)
-		options->strategy = SIMPLE;
-	else if (res == MEDIUM)
-		options->strategy = MEDIUM;
-	else if (res == COMPLEX)
-		options->strategy = COMPLEX;
-	else if (res == ADAPTIVE)
-		options->strategy = ADAPTIVE;
-	returb (1);
-}
-
-int valid_options(char *str, t_options *options)
-{
-	if (!strcmp(str, "--bench"))
-		return (get_valid_options(0, options));
-    if (!strcmp(str, "--simple"))
-		return (get_valid_options(SIMPLE, options));
-    else if (!strcmp(str, "--medium"))
-		return (get_valid_options(MEDIUM, options));
-	else if (!strcmp(str, "--complex"))
-		return (get_valid_options(COMPLEX, options));
-    else if (!strcmp(str, "--adaptive"))
-		return (get_valid_options(ADAPTIVE, options));
-	else
-		return (0);
-}
 int parse_options(int argc, char **argv, t_options *options)
 {
-    options->bench = 0;
+	size_t	i;
+	int	strategy_found;
+	int bench_found;
+
+	bench_found = 0;
+	strategy_found = 0;
+    options->bench = BENCH;
     options->strategy = ADAPTIVE;
-	if (argc > 2)
+	if (argc >= 2)
 	{
-		
+		i = 1;
+		while (i < argc && valid_options(argv[i], options,
+				 &strategy_found, &bench_found))
+			i++;
+		return (parse_number(argc, argv, i));
 	}
 
-	return (0);
 }
+
+/*Input										Expected behaviov
+
+./push_swap --bench --simple 4 2			Valid
+
+./push_swap --simple 4 2					Valid
+
+./push_swap --bench 4 2						Valid
+
+./push_swap 4 2								Valid
+
+./push_swap --unknown 4 2					Error
+
+./push_swap --simple --complex 4 2			Error*/

@@ -1,5 +1,5 @@
 
-#include "push_swap.h"
+#include "operations.h"
 #include <stdio.h>
 
 int main()
@@ -18,22 +18,22 @@ int main()
     B->next = C;
     C->next = D;
 
-    //t_stack *stack_b = NULL;
-    //t_stack *B1;
-    //t_stack *C1;
-    //t_stack *D1;
+    t_stack *stack_b = NULL;
+    t_stack *B1;
+    t_stack *C1;
+    t_stack *D1;
     
-    //stack_b = ft_lstnew(8);
-    //B1 = ft_lstnew(5);
-    //C1 = ft_lstnew(6);
-    //D1 = ft_lstnew(7);
+    stack_b = ft_lstnew(8);
+    B1 = ft_lstnew(5);
+    C1 = ft_lstnew(6);
+    D1 = ft_lstnew(7);
 
-    //stack_b->next = B1;
-    //B1->next = C1;
-    //C1->next = D1;
+    stack_b->next = B1;
+    B1->next = C1;
+    C1->next = D1;
 
     t_stack *tmp_A = stack_a;
-    //t_stack *tmp_B = stack_b;
+    t_stack *tmp_B = stack_b;
 
     printf("stack a:\n");
     while (tmp_A != NULL)
@@ -41,28 +41,28 @@ int main()
         printf("%i\n", tmp_A->content);
         tmp_A = tmp_A->next;
     }
-    //printf("stack b:\n");
-    //while (tmp_B != NULL)
-    //{
-    //    printf("%i\n", tmp_B->content);
-    //    tmp_B = tmp_B->next;
-    //}
-    printf("after rra stacks becoume:\n");
-    rra(&stack_a);
+    printf("stack b:\n");
+    while (tmp_B != NULL)
+    {
+        printf("%i\n", tmp_B->content);
+        tmp_B = tmp_B->next;
+    }
+    printf("after ra stacks becoume:\n");
+    rr(&stack_a, &stack_b);
 	tmp_A = stack_a;
-   // tmp_B = stack_b;
+    tmp_B = stack_b;
     printf("stack a:\n");
     while (tmp_A != NULL)
     {
         printf("%i\n", tmp_A->content);
       	tmp_A = tmp_A->next;
     }
-    //printf("stack b:\n");
-    //while (tmp_B != NULL)
-    //{
-    //    printf("%i\n", tmp_B->content);
-    //    tmp_B = tmp_B->next;
-    //}
+    printf("stack b:\n");
+    while (tmp_B != NULL)
+    {
+        printf("%i\n", tmp_B->content);
+        tmp_B = tmp_B->next;
+    }
 }
 
 

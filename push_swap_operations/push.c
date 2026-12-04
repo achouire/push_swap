@@ -6,11 +6,11 @@
 /*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:45:34 by irebah            #+#    #+#             */
-/*   Updated: 2026/12/02 14:09:21 by irebah           ###   ########.fr       */
+/*   Updated: 2026/12/03 10:11:16 by irebah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "operations.h"
 
 void pa(t_stack **stack_a, t_stack **stack_b)
 {

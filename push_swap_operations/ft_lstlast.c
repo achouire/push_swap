@@ -6,11 +6,11 @@
 /*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 18:43:03 by abchouir          #+#    #+#             */
-/*   Updated: 2026/12/02 11:07:05 by irebah           ###   ########.fr       */
+/*   Updated: 2026/12/03 10:10:18 by irebah           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "operations.h"
 
 t_stack	*ft_lstlast(t_stack *lst)
 {
