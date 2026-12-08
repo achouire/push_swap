@@ -1,26 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 10:10:22 by irebah            #+#    #+#             */
-/*   Updated: 2026/12/03 10:10:23 by irebah           ###   ########.fr       */
+/*   Created: 2026/12/05 07:15:19 by abchouir          #+#    #+#             */
+/*   Updated: 2026/12/05 07:16:32 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-void ft_add_back(t_stack **lst, t_stack *new)
+typedef struct s_a
 {
-	t_stack *tmp;
+	int		content;
+	struct s_a		*next;
+} t_stack;
 
-	if (!lst || !new)
-		return ;
-	tmp = *lst;
-	while (tmp->next != NULL)
-		tmp = tmp->next;
-	tmp->next = new;
-	new->next = NULL;
-}
+#endif

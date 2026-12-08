@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:45:34 by irebah            #+#    #+#             */
-/*   Updated: 2026/12/03 10:11:16 by irebah           ###   ########.fr       */
+/*   Updated: 2026/12/05 17:19:23 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 
-void pa(t_stack **stack_a, t_stack **stack_b)
+void	pa(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack *head;
+	t_stack	*head;
 
 	if (*stack_b == NULL || !stack_a || !stack_b)
 		return ;
@@ -23,7 +23,7 @@ void pa(t_stack **stack_a, t_stack **stack_b)
 	*stack_b = head;
 	write(1, "pa\n", 3);
 }
-void pb(t_stack **stack_a, t_stack **stack_b)
+void	pb(t_stack **stack_a, t_stack **stack_b)
 {
 	t_stack *head;
 

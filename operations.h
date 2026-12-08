@@ -6,7 +6,7 @@
 /*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 09:52:36 by irebah            #+#    #+#             */
-/*   Updated: 2026/12/03 16:17:42 by abchouir         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:10:04 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 typedef struct s_a
 {
-	int		content;
+	int		value;
 	struct s_a		*next;
 } t_stack;
 
@@ -41,4 +41,5 @@ void	rr(t_stack **stack_a, t_stack **stack_b);
 void	rra(t_stack **stack_a);
 void	rrb(t_stack **stack_b);
 void	rrr(t_stack **stack_a, t_stack **stack_b);
+
 #endif

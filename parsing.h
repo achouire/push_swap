@@ -15,6 +15,7 @@ typedef struct s_options
     int strategy;
 }   t_options;
 
-int parse_options(int argc, char **argv, t_options *options);
+int parse_options(int argc, char **argv, t_options *options, size_t *start);
 int valid_options(char *str, t_options *options, int *strategy_found, int *bench_found);
+int split_arguments(int argc, char **argv, size_t start, char ***tokens);
 #endif

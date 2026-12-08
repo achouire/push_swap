@@ -23,7 +23,7 @@ void	sb(t_stack *stack_b)
 }
 void    ss(t_stack *stack_a, t_stack *stack_b)
 {
-    sa(stack_a);
-    sb(stack_b);
+    swap(stack_a);
+    swap(stack_b);
 	write(1, "ss\n", 3);
 }
