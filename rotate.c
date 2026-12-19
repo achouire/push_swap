@@ -3,38 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 14:37:17 by irebah            #+#    #+#             */
-/*   Updated: 2026/12/03 14:13:26 by irebah           ###   ########.fr       */
+/*   Created: 2026/12/18 22:42:09 by abchouir          #+#    #+#             */
+/*   Updated: 2026/12/18 23:25:01 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
+#include "push_swap.h"
 
-void rotate(t_stack **stack_ab)
+void rotate(t_stack **stack)
 {
-	t_stack *tmp;
-	
-	if (!(*stack_ab) || !stack_ab || (*stack_ab)->next == NULL)
-		return ;
-	tmp = *stack_ab;
-	*stack_ab = tmp->next;
-	ft_add_back(stack_ab, tmp);
+    t_stack *head;
+    t_stack *head1;
+    
+    head = (*stack)->next;
+    head1 = *stack;
+    head1->next = NULL;
+    *stack = head;
+    *stack = ft_lstadd_back(stack, head1);
 }
-void	ra(t_stack **stack_a)
+
+void ra(t_stack **stack)
 {
-	rotate(stack_a);
-	write(1, "ra\n", 3);
+    rotate(stack);
+    write(1, "ra\n", 3);
 }
-void	rb(t_stack **stack_b)
+
+void rb(t_stack **stack)
 {
-	rotate(stack_b);
-	write(1, "rb\n", 3);
-}
-void rr(t_stack **stack_a, t_stack **stack_b)
-{
-	rotate(stack_a);
-	rotate(stack_b);
-	write(1, "rr\n", 3);
+    rotate(stack);
+    write(1, "rb\n", 3);
 }

@@ -1,47 +1,27 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: irebah <irebah@student.1337.ma>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 15:19:07 by irebah            #+#    #+#             */
-/*   Updated: 2026/12/03 14:16:56 by irebah           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
-#include "operations.h"
+#include "push_swap.h"
 
-void rev_rotate(t_stack **stack_ab)
+void rev_rotate(t_stack **stack)
 {
-	t_stack *tmp;
-	
-	if (!(*stack_ab) || !stack_ab || (*stack_ab)->next == NULL)
-		return ;
-	tmp = *stack_ab;
-	while (tmp->next != NULL)
-		tmp = tmp->next;
-	ft_lstadd_front(stack_ab, tmp);
-	tmp = *stack_ab;
-	while (tmp->next != *stack_ab)
-		tmp = tmp->next;
-	tmp->next = NULL;
-	
-}
+    t_stack *befor_last;
+    t_stack *last;
+    t_stack *tmp;
 
-void	rra(t_stack **stack_a)
-{
-	rev_rotate(stack_a);
-	write(1, "rra\n", 4);
+    tmp = *stack;
+    while (tmp->next->next)
+        tmp = tmp->next;
+    befor_last = tmp;
+    last = tmp->next;
+    ft_lstadd_front(stack, last);
+    befor_last->next = NULL;
 }
-void	rrb(t_stack **stack_b)
+void rra(t_stack **stack)
 {
-	rev_rotate(stack_b);
-	write(1, "rrb\n", 4);
+    rev_rotate(stack);
+    write(1, "rra\n", 4);
 }
-void rrr(t_stack **stack_a, t_stack **stack_b)
+void rrb(t_stack **stack)
 {
-	rev_rotate(stack_a);
-	rev_rotate(stack_b);
-	write(1, "rrr\n", 4);
+    rev_rotate(stack);
+    write(1, "rrb\n", 4);
 }

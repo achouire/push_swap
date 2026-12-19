@@ -5,40 +5,40 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 07:17:41 by abchouir          #+#    #+#             */
-/*   Updated: 2026/12/05 17:14:47 by abchouir         ###   ########.fr       */
+/*   Created: 2026/12/15 13:17:10 by abchouir          #+#    #+#             */
+/*   Updated: 2026/12/18 23:50:31 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
-#include "parsing.h"
+#include "push_swap.h"
 
-int	main(int argc, char **argv)
+void print_stack(t_stack *stack)
 {
-	t_options   options;
-	int         start;
-	char        **tokens;
-	size_t      count;
-	int         *element;
-	t_stack		*stack_a;
-	t_stack		*stack_b;
-
-	stack_b = NULL;
-	if (argc == 1)
-		return (0);
-	start = parse_options(argc, argv, &options, &start);
-	if (!start)
+	while (stack)
 	{
-		write(2, "Error\n", 6 );
+		printf("%i---> ", stack->index);
+		stack = stack->next;
+	}
+	printf("NULL\n ");
+}
+int main(int argc, char **argv)
+{
+	int	start;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
+	t_options options;
+
+	stack_a = NULL;
+	stack_b = NULL;
+	if (argc == 0)
+		return (0);
+	start = parsing_options(argc, argv, &options);
+	if (!parsing_number(argc, argv, &stack_a, start))
+	{
+		write(2, "error", 5);
 		return (0);
 	}
-	count = split_arguments(argc, argv, start, &tokens);
-	if (!count)
-		return (0);
-	element = convert_tokens(tokens, count);
-	if (!element)
-		return (0); 
-	stack_a = built_stack(&options, element, count);
-		
-    return (0);
+	get_algo(&stack_a, &stack_b, &options);
+	print_stack(stack_a);
+	ft_lstclear(&stack_a);
 }

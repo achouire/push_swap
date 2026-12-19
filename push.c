@@ -5,32 +5,32 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 13:45:34 by irebah            #+#    #+#             */
-/*   Updated: 2026/12/05 17:19:23 by abchouir         ###   ########.fr       */
+/*   Created: 2026/12/17 11:16:36 by abchouir          #+#    #+#             */
+/*   Updated: 2026/12/18 10:11:26 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
+#include "push_swap.h"
 
-void	pa(t_stack **stack_a, t_stack **stack_b)
+void op_push(t_stack **dest, t_stack **src)
 {
-	t_stack	*head;
-
-	if (*stack_b == NULL || !stack_a || !stack_b)
-		return ;
-	head = (*stack_b)->next;
-	ft_lstadd_front(stack_a, *stack_b);
-	*stack_b = head;
-	write(1, "pa\n", 3);
+    t_stack *head;
+    
+    if (!*src)
+        return ;
+    head = (*src)->next;
+    (*src)->next = NULL;
+    ft_lstadd_front(dest, *src);
+    *src = head;
 }
-void	pb(t_stack **stack_a, t_stack **stack_b)
+void    pb(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack *head;
+    op_push(stack_b , stack_a);
+    write(1,"pb\n",3);
+}
 
-	if (*stack_a == NULL || !stack_a || !stack_b)
-		return ;
-	head = (*stack_a)->next;
-	ft_lstadd_front(stack_b, *stack_a);
-	*stack_a = head;
-	write(1, "pb\n", 3);
+void    pa(t_stack **stack_a, t_stack **stack_b)
+{
+    op_push(stack_a, stack_b);
+    write(1,"pa\n",3);
 }
