@@ -6,7 +6,7 @@
 /*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 08:47:42 by abchouir          #+#    #+#             */
-/*   Updated: 2026/12/19 03:45:49 by abchouir         ###   ########.fr       */
+/*   Updated: 2026/12/19 23:23:55 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,15 +62,19 @@ void    get_algo(t_stack **stack_a, t_stack **stack_b, t_options *options)
     float   disorder;
     
     disorder = calcul_disorder(*stack_a);
-    if (!disorder)
-    {
-        return ;
-    }
+    // if (disorder == 0)
+    // {
+    //     return ;
+    // }
     if (options->strategy == SIMPLE 
         || (options->strategy == ADAPTIVE && disorder < 0.2))
         simple(stack_a, stack_b);
-    else if (options->strategy == COMPLEX
-        || (options->strategy == ADAPTIVE && disorder > 0.5))
+    else if (options->strategy == MEDIOM
+        || (options->strategy == ADAPTIVE && disorder >= 0.2 && disorder < 0.5))
+        {
+            medium(stack_a, stack_b);
+        }
+    else 
         radix_sort(stack_a, stack_b);
     if (options->bench)
     {

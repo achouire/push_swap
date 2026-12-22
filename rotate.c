@@ -6,7 +6,7 @@
 /*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 22:42:09 by abchouir          #+#    #+#             */
-/*   Updated: 2026/12/18 23:25:01 by abchouir         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:36:46 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,11 @@ void rotate(t_stack **stack)
 {
     t_stack *head;
     t_stack *head1;
-    
+
+    if (!(*stack)->next)
+        return ;
     head = (*stack)->next;
+    
     head1 = *stack;
     head1->next = NULL;
     *stack = head;

@@ -6,7 +6,7 @@
 /*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:23:16 by abchouir          #+#    #+#             */
-/*   Updated: 2026/12/19 00:49:11 by abchouir         ###   ########.fr       */
+/*   Updated: 2026/12/20 01:32:11 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,13 @@ void    rrb(t_stack **stack);
 void simple(t_stack **stack_a, t_stack **stack_b);
 void radix_sort(t_stack **stack_a, t_stack **stack_b);
 
+void    get_position(t_stack **stack_a, size_t *pos, size_t *min_pos);
+void    call_ra(t_stack **stack_a, size_t size);
+void  call_rra(t_stack **stack_a, size_t size);
+void    get_index(t_stack **stack_a);
+void    medium(t_stack **stack_a, t_stack **stack_b);
+
+float   calcul_disorder(t_stack *stack_a);
 char **free_split(char **str);
 void print_stack(t_stack *stack);
 
