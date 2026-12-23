@@ -5,76 +5,83 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abchouir <abchouir@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/18 23:40:27 by abchouir          #+#    #+#             */
-/*   Updated: 2026/12/19 22:16:32 by abchouir         ###   ########.fr       */
+/*   Created: 2026/12/12 11:55:11 by abchouir          #+#    #+#             */
+/*   Updated: 2026/12/23 00:13:54 by abchouir         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    get_index(t_stack **stack_a)
+int	max_bits(t_stack *stack_a)
 {
-    t_stack *tmp;
-    t_stack *loop;
-    size_t  count;
+	int		bits;
+	int		max_index;
+	int		count;
 
-    tmp = *stack_a;
-    while (tmp)
-    {
-        count = 0;
-        loop = *stack_a;
-        while (loop)
-        {
-            if (tmp->value > loop->value)
-                count++;
-            loop = loop->next;
-        }
-        tmp->index = count;
-        tmp = tmp->next;
-    }
+	bits = 0;
+	count = ft_lstsize(stack_a);
+	max_index = count - 1;
+	while ((max_index >> bits) != 0)
+		bits++;
+	return (bits);
 }
 
-int get_bits(t_stack **stack_a)
+int	assign_index(t_stack *stack_a)
 {
-    int count;
-    int max_index;
-    int bits;
+	int		move;
+	t_stack	*tmp;
+	t_stack	*head;
 
-    bits = 0;
-    count = ft_lstsize(*stack_a);
-    max_index = count - 1;
-    while (max_index >> bits != 0)
-        bits++;
-    return (bits);
+	head = stack_a;
+	while (stack_a)
+	{
+		tmp = head;
+		move = 0;
+		while (tmp)
+		{
+			if (stack_a->content > tmp->content)
+				move++;
+			tmp = tmp->next;
+		}
+		stack_a->index = move;
+		stack_a = stack_a->next;
+	}
+	return (max_bits(head));
 }
 
-void fonc(t_stack **stack_a, t_stack **stack_b, int i)
+void	radix_pass(t_stack **stack_a, t_stack **stack_b, int i,
+			t_sum_op *sum_op)
 {
-    int count;
+	int	count;
 
-    count = ft_lstsize(*stack_a);
-    while (count)
-    {
-        if ((((*stack_a)->index >> i) & 1) == 0)
-            pb(stack_a, stack_b);
-        else
-            ra(stack_a);
-        count--;
-    }
+	count = ft_lstsize(*stack_a);
+	while (count > 0)
+	{
+		if (((*stack_a)->index >> i) & 1)
+			ra(stack_a, sum_op);
+		else
+			pb(stack_a, stack_b, sum_op);
+		count--;
+	}
+	while (*stack_b)
+		pa(stack_a, stack_b, sum_op);
 }
-void radix_sort(t_stack **stack_a, t_stack **stack_b)
-{
-    int bits;
-    int i;
 
-    i = 0;
-    get_index(stack_a);
-    bits = get_bits(stack_a);
-    while (i < bits)
-    {
-        fonc(stack_a, stack_b, i);
-        while (*stack_b)
-            pa(stack_a, stack_b);
-        i++;
-    }
+void	radix_sort(t_stack **stack_a, t_stack **stack_b, t_sum_op *sum_op)
+{
+	int	bits;
+	int	i;
+
+	if (ft_lstsize(*stack_a) == 3 || ft_lstsize(*stack_a) == 5)
+	{
+		ft_sort(stack_a, stack_b, sum_op);
+		return ;
+	}
+	bits = assign_index(*stack_a);
+	i = 0;
+	while (i < bits)
+	{
+		radix_pass(stack_a, stack_b, i, sum_op);
+		i++;
+	}
 }

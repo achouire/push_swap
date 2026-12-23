@@ -1,28 +1,30 @@
 NAME = push_swap
 
-CC = cc 
-
-CFLAGS = -Wall -Wextra -Werror
-
-SRCS = push_swap.c parsing_options.c parsing_number.c parse_numbers_utils.c ft_split.c \
-		stack_utils.c get_algo.c simple.c push.c reverse_rotate.c rotate.c radix.c mediom.c
+SRCS =  ft_split.c parse_numbers_utils.c parsing_number.c parsing_options.c \
+		push_swap.c push.c reverse_rotate.c rotate.c simple.c\
+		swap.c radix.c medium.c medium_utils.c run_strategy.c benchmark.c utils_stack.c sort.c
 
 OBJS = $(SRCS:.c=.o)
+
+CC = cc
+FLAGS = -Wall -Wextra -Werror
+
+RM = rm -f
 
 all: $(NAME)
 
 $(NAME): $(OBJS) 
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+	$(CC) $(FLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(FLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJS)
+	$(RM) $(OBJS)
 
 fclean: clean
-	rm -rf $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
-	
-.PHONY: clean
+
+.PHONY:all clean fclean re
